@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Habit Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        li {
+            list-style: none;
+            margin: 10px;
+        }
+        .done {
+            text-decoration: line-through;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Daily Habit Tracker</h2>
+
+<input type="text" id="habitInput" placeholder="Enter habit">
+<button onclick="addHabit()">Add Habit</button>
+
+<h3>Today's Habits</h3>
+<ul id="habitList"></ul>
+
+<p id="progress"></p>
+
+<script>
+let habits = [];
+
+function addHabit() {
+    let input = document.getElementById("habitInput");
+    let text = input.value;
+
+    if (text === "") {
+        alert("Enter a habit");
+        return;
+    }
+
+    habits.push({ name: text, done: false });
+    input.value = "";
+    display();
+}
+
+function toggleHabit(index) {
+    habits[index].done = !habits[index].done;
+    display();
+}
+
+function deleteHabit(index) {
+    habits.splice(index, 1);
+    display();
+}
+
+function display() {
+    let list = document.getElementById("habitList");
+    list.innerHTML = "";
+
+    let doneCount = 0;
+
+    habits.forEach((habit, index) => {
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+            <span onclick="toggleHabit(${index})"
+                  class="${habit.done ? 'done' : ''}">
+                  ${habit.name}
+            </span>
+            <button onclick="deleteHabit(${index})">❌</button>
+        `;
+
+        if (habit.done) doneCount++;
+
+        list.appendChild(li);
+    });
+
+    document.getElementById("progress").innerText =
+        "Completed: " + doneCount + " / " + habits.length;
+}
+</script>
+
+</body>
+</html>
